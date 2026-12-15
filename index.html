@@ -2958,9 +2958,6 @@ html[data-theme="light"] .dev-resource-value span{color:#6f839c}
                   <button class="lesson-action lesson-open" data-action="open" data-id="${lesson.id}" data-url="${lesson.lesson_url || ''}">
                     ${status === 'in_progress' ? 'Продолжить' : 'Открыть'}
                   </button>
-                  <button class="lesson-action lesson-complete" data-action="complete" data-id="${lesson.id}">
-                    Завершить
-                  </button>
                 `
             )
             : `<span class="lesson-meta">🔒 Скоро</span>`;
@@ -3012,12 +3009,6 @@ html[data-theme="light"] .dev-resource-value span{color:#6f839c}
         });
       });
 
-      lessonsList.querySelectorAll('[data-action="complete"]').forEach(button => {
-        button.addEventListener('click', async function() {
-          await setLessonStatus(button.dataset.id, 'completed');
-          await loadLessons();
-        });
-      });
     }
 
     if (isStaff) {
